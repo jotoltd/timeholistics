@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2f4a45" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script>
+      let theme;
+      try { theme = localStorage.getItem('timeholistics-theme'); } catch {}
+      document.documentElement.dataset.theme = theme === 'light' || theme === 'dark'
+        ? theme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+    <meta name="description" content="Take a moment for yourself at TimeHolistics. Discover restorative massage, holistic therapies and skincare at Breezy Acre, Norfolk." />
+    <title>Massage, Facials & Sauna in Norfolk | TimeHolistics</title>
+    <link rel="canonical" href="https://timeholistics.co.uk/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Massage, Facials & Sauna in Norfolk | TimeHolistics" />
+    <meta property="og:description" content="Personal treatments, botanical skincare and a peaceful sauna escape at Breezy Acre, Norfolk." />
+    <meta property="og:url" content="https://timeholistics.co.uk/" />
+    <meta property="og:image" content="https://timeholistics.co.uk/media/photo-52.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script src="https://bookting.co.uk/booking-widget.js" data-slug="timeholistics" async></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+# Project information
+
+- React homepage with static treatment/sauna pages, built with Vite. Homepage entry point: `src/main.jsx`; responsive styles: `src/styles.css`.
+- Dedicated page content and canonical domain live in `src/pages.js`. `vite.config.js` serves these pages in development and emits full HTML at `dist/<slug>/index.html`, plus `sitemap.xml` and `robots.txt`, during `npm run build`. Deploy the complete `dist/` directory with directory-index support; do not rewrite these existing pages to the homepage. Static detail pages use direct Bookting links and work without JavaScript. Restart the development server after changes to page data used by the Vite plugin.
+- Install dependencies with `npm install`.
+- Run the development server with `npm run dev`.
+- Verify the production build with `npm run build`. Check dependencies with `npm audit`.
+- The Bookting script in `index.html` provides the booking modal; page booking buttons trigger its floating button, with a direct booking-page fallback.
+- The contact form opens a prefilled email in the visitor's email application. There is no message-delivery backend.
+- Brand palette (sampled from the official circular badge): deep olive `#3d4229`, muted sage `--sage` (`#8a8a63` light / `#a5a47c` dark), terracotta `#b97e52`, warm cream `#f6f0e1`. Real brand assets in `public/`: `logo-primary.webp` (proper full logo supplied in `Downloads/NEW DOWNLOADS/WhatsApp Image 2026-11-01 at 22.32.07.jpeg`, used in all headers), `logo-badge.png` (transparent circular badge, kept in footers), plus earlier `logo.png` wordmark and `favicon.png` (also the badge). Website photography and reels must come only from the supplied Downloads folder `WhatsApp Unknown 2026-11-04 at 14.52.54`. Optimised assets are in `public/media/` (64 WebP photos, 17 MP4 reels with WebP posters); their gallery captions and paths are in `src/media.js`. Earlier `public/images/` assets are no longer referenced by the site. Existing brand logos remain in use.
+- Light/dark mode: set via `data-theme` on `<html>`. An inline script in `index.html` applies the saved choice (`localStorage` key `timeholistics-theme`) or the system preference before paint. Theme tokens live as CSS custom properties in `src/styles.css` (`:root` and `[data-theme='dark']`).
