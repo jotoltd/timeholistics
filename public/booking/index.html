@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="theme-color" content="#3d4229"/>
+<meta name="theme-color" content="#293e42"/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
 <script>
   let theme;
@@ -17,18 +17,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
 <style>
-:root{font-family:'DM Sans',sans-serif;color:#3d4229;background:#f6f0e1;font-synthesis:none;--green:#3d4229;--copper:#b97e52;--cream:#f6f0e1;--muted:#7d7e68;--sage:#8a8a63;--bg:#f6f0e1;--text:#3d4229;--line:#ddd6bf;--input:#f2ecda;--input-border:#ded7c1;--placeholder:#a09f8a;--footer:#e9e2cf;--footer-line:#d8d1ba;--nav-bg:rgba(246,240,225,.97);--shadow:#3d422910;color-scheme:light}
-[data-theme='dark']{color-scheme:dark;--green:#a8b18c;--copper:#ce9268;--cream:#252b1c;--muted:#a9ab8e;--sage:#a5a47c;--bg:#252b1c;--text:#eae7d4;--line:#404834;--input:#2e3624;--input-border:#47513a;--placeholder:#7f8368;--footer:#262c1d;--footer-line:#3c452e;--nav-bg:rgba(37,43,28,.97);--shadow:#00000040}
+:root{font-family:'DM Sans',sans-serif;color:#293e42;background:#f6f0e1;font-synthesis:none;--green:#293e42;--copper:#b97e52;--cream:#f6f0e1;--muted:#687a7e;--sage:#63848a;--bg:#f6f0e1;--text:#293e42;--line:#ddd6bf;--input:#f2ecda;--input-border:#ded7c1;--placeholder:#8a9ca0;--footer:#e9e2cf;--footer-line:#d8d1ba;--nav-bg:rgba(246,240,225,.97);--shadow:#293e4210;color-scheme:light}
+[data-theme='dark']{color-scheme:dark;--green:#8cabb1;--copper:#ce9268;--cream:#1c292b;--muted:#8ea6ab;--sage:#7c9ea5;--bg:#1c292b;--text:#eae7d4;--line:#344548;--input:#243336;--input-border:#3a4d51;--placeholder:#687e83;--footer:#1d292c;--footer-line:#2e4145;--nav-bg:rgba(28,41,43,.97);--shadow:#00000040}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button,a,input,textarea{touch-action:manipulation}a{color:inherit;text-decoration:none}button{cursor:pointer}img{display:block;max-width:100%}h1,h2,h3,p{margin:0}
 .announcement{min-height:38px;height:auto;padding:9px 16px;background:var(--green);color:#f9f6ed;display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;letter-spacing:1.3px;text-align:center}
-[data-theme='dark'] .announcement{background:#1b2113}
+[data-theme='dark'] .announcement{background:#131f21}
 .header{background:var(--nav-bg);position:sticky;top:0;z-index:30;border-bottom:1px solid #304b4810;backdrop-filter:blur(8px)}
 .nav-wrap{max-width:1440px;margin:auto;height:100px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;gap:35px}
 .brand{display:flex;align-items:center;white-space:nowrap}.brand img{height:62px;width:auto}
 nav{display:flex;gap:29px}nav a{font-size:14px;transition:color .2s}nav a:hover{color:var(--copper)}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--green);border:1px solid var(--green);color:#fffdf6;border-radius:3px;padding:16px 23px;font-size:15px;font-weight:500;transition:background .2s,transform .2s;cursor:pointer}
 .button:hover{background:#45635d;transform:translateY(-2px)}
-[data-theme='dark'] .button{background:#454f2e;border-color:#454f2e;color:#f0efe0}[data-theme='dark'] .button:hover{background:#556039}
+[data-theme='dark'] .button{background:#2e4a4f;border-color:#2e4a4f;color:#e0edf0}[data-theme='dark'] .button:hover{background:#395a60}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--input);color:var(--text);flex-shrink:0}
 .theme-toggle:hover{color:var(--copper);border-color:var(--copper)}
 .eyebrow{font-size:12px;letter-spacing:2px;font-weight:600;display:flex;gap:9px;align-items:center;color:var(--muted)}.eyebrow>span{width:6px;height:6px;background:var(--copper);border-radius:50%}
@@ -53,6 +53,11 @@ p{font-size:15px;line-height:1.9;color:var(--muted)}
 .bk-cat:hover{border-color:var(--copper);color:var(--text)}
 .bk-cat.active{background:var(--green);border-color:var(--green);color:#fffdf6}
 .bk-services{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.bk-count{font-size:12px;color:var(--muted);letter-spacing:.4px;margin:0}
+.bk-group{grid-column:1/-1}
+.bk-group-title{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:18px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bk-group:first-child .bk-group-title{margin-top:0}
+.bk-group-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .bk-svc{display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--cream);cursor:pointer;transition:border-color .15s,transform .15s,color .15s}
 .bk-svc:hover{border-color:var(--copper);transform:translateY(-2px)}
 .bk-svc h3{font-size:17px;font-weight:600;color:var(--text);margin:0}
@@ -140,6 +145,7 @@ footer{background:var(--footer);border-top:1px solid var(--footer-line);padding:
       <div class="bk-toolbar">
         <input type="search" id="svcSearch" class="bk-search" placeholder="Search treatments…" aria-label="Search treatments"/>
         <div class="bk-cats" id="svcCats"></div>
+        <p class="bk-count" id="svcCount" aria-live="polite"></p>
       </div>
       <div class="bk-services" id="svcList"><p class="bk-loading">Loading treatments…</p></div>
     </div>
@@ -210,6 +216,6 @@ footer{background:var(--footer);border-top:1px solid var(--footer-line);padding:
   <p>Breezy Acre, Norfolk, NR10 4ED<br/><a href="mailto:enquiries@timeholistics.co.uk">enquiries@timeholistics.co.uk</a></p>
   <a class="button" href="/#contact">Get in touch ↗</a>
 </div><div class="footer-bottom"><span>© TimeHolistics.</span><a href="/">Back to home</a></div></footer>
-<script src="/reserve/app.js" defer></script>
+<script src="/booking/app.js" defer></script>
 </body>
 </html>

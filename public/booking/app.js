@@ -53,21 +53,42 @@
   }
 
   // ---------- step 1: services ----------
-  function renderServices() {
-    const q = ($("#svcSearch").value || "").toLowerCase();
-    const list = state.services.filter((s) =>
-      (state.category === "All" || s.category === state.category) &&
-      (!q || s.name.toLowerCase().includes(q) || (s.description || "").toLowerCase().includes(q))
-    );
-    const el = $("#svcList");
-    if (!list.length) { el.innerHTML = `<p class="bk-empty">No treatments match — try another search.</p>`; return; }
-    el.innerHTML = list.map((s) => `
+  const svcCard = (s) => `
       <button class="bk-svc" data-id="${s.id}">
         <h3>${esc(s.name)}</h3>
         ${s.description ? `<p class="bk-desc">${esc(s.description)}</p>` : ""}
         <span class="bk-meta"><span>${s.durationMin} min</span>${s.capacity > 1 ? `<span>up to ${s.capacity}</span>` : ""}</span>
         <span class="bk-price">${s.priceCents ? money(s.priceCents, s.currency || state.venue.currency) : "Free"}</span>
-      </button>`).join("");
+      </button>`;
+
+  function renderServices() {
+    const q = ($("#svcSearch").value || "").toLowerCase().trim();
+    const list = state.services
+      .filter((s) =>
+        (state.category === "All" || s.category === state.category) &&
+        (!q || s.name.toLowerCase().includes(q) || (s.description || "").toLowerCase().includes(q))
+      )
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const el = $("#svcList");
+    const countEl = $("#svcCount");
+    if (countEl) countEl.textContent = list.length === state.services.length ? `${list.length} treatments` : `${list.length} of ${state.services.length} treatments`;
+    if (!list.length) { el.innerHTML = `<p class="bk-empty">No treatments match — try another search.</p>`; return; }
+    if (state.category === "All" && !q) {
+      // Group under category headings so 60+ services stay scannable.
+      const groups = new Map();
+      for (const s of list) {
+        const c = s.category || "Other treatments";
+        if (!groups.has(c)) groups.set(c, []);
+        groups.get(c).push(s);
+      }
+      el.innerHTML = [...groups.entries()].map(([c, items]) => `
+        <div class="bk-group">
+          <h2 class="bk-group-title">${esc(c)}</h2>
+          <div class="bk-group-grid">${items.map(svcCard).join("")}</div>
+        </div>`).join("");
+    } else {
+      el.innerHTML = list.map(svcCard).join("");
+    }
     $$(".bk-svc", el).forEach((b) => b.addEventListener("click", () => selectService(b.dataset.id)));
   }
 
@@ -198,6 +219,7 @@
       document.title = `Book your treatment | ${state.venue.name}`;
       setupWaiver();
       renderCats(); renderServices();
+      $("#svcSearch").addEventListener("input", renderServices);
     } catch {
       $("#svcList").innerHTML = `<p class="bk-empty">We couldn't load treatments — please refresh or <a href="/" style="color:var(--copper)">try again later</a>.</p>`;
     }
