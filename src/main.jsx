@@ -94,7 +94,7 @@ function App() {
   const [subject, setSubject] = useState('');
   const [formNotice, setFormNotice] = useState(false);
   const enquire = (name) => { setSubject(name); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); };
-  const book = () => window.open('https://bookting.co.uk/book/timeholistics', '_blank', 'noopener,noreferrer');
+  const book = () => { window.location.href = '/reserve/'; };
   const submit = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
