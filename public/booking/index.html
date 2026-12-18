@@ -96,6 +96,8 @@ p{font-size:15px;line-height:1.9;color:var(--muted)}
 .bk-back:hover{color:var(--copper)}
 .bk-submit{min-width:230px}
 .bk-fine{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+.bk-center{text-align:center}
+.bk-stripe{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff;min-height:120px}
 .bk-form{display:flex;flex-direction:column;gap:16px;max-width:640px}
 .bk-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.bk-row{grid-template-columns:1fr}}
@@ -192,8 +194,15 @@ footer{background:var(--footer);border-top:1px solid var(--footer-line);padding:
           <button type="button" class="bk-back" id="backToTime">← Pick a time</button>
           <button type="submit" class="button bk-submit" id="submitBtn"><span>Continue to payment</span><span class="bk-arrow">→</span></button>
         </div>
-        <p class="bk-fine">You'll be taken to secure Stripe checkout to pay. Free treatments confirm instantly.</p>
+        <p class="bk-fine">You'll pay securely below — no redirect, right here on this page. Free treatments confirm instantly.</p>
       </form>
+    </div>
+
+    <!-- Step 4: embedded Stripe payment -->
+    <div class="bk-panel" id="step-pay">
+      <div class="bk-chosen" id="chosenPay"></div>
+      <div id="stripeMount" class="bk-stripe"></div>
+      <p class="bk-fine bk-center">Payments are handled securely by Stripe. You'll get an email confirmation once paid.</p>
     </div>
 
     <!-- Success -->

@@ -4,6 +4,7 @@
   "use strict";
   const SLUG = "timeholistics";
   const API = ""; // same origin — venue domain serves /api/* via Bookting
+  const STRIPE_PK = "pk_live_51Sf8K48kM0PxNFh2ypFvJa5eg5oasL5DBskLa8ndy2FY7zdA5SP1WV7tMNBBWn0J9bKg4rXpBQdYfPGJx9QWlu68009JactjeI";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const money = (c, cur = "GBP") => (cur === "GBP" ? "£" : cur === "EUR" ? "€" : "$") + (c / 100).toFixed(c % 100 ? 2 : 0);
@@ -183,6 +184,43 @@
     $("[name=waiverAgreed]").addEventListener("change", (e) => { $("[name=waiverName]").hidden = !e.target.checked; $("[name=waiverName]").required = e.target.checked; });
   }
 
+  // ---------- embedded Stripe checkout — payment stays on this page ----------
+  function showPayPanel() {
+    $$(".bk-panel").forEach((p) => p.classList.remove("is-active"));
+    $("#step-pay").classList.add("is-active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function loadStripeJs() {
+    if (window.Stripe) return Promise.resolve();
+    return new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "https://js.stripe.com/v3/";
+      s.onload = res;
+      s.onerror = () => rej(new Error("Couldn't load secure payment — check your connection and try again."));
+      document.head.appendChild(s);
+    });
+  }
+  async function startEmbeddedCheckout(clientSecret) {
+    const mount = $("#stripeMount");
+    mount.innerHTML = `<p class="bk-slots-empty">Loading secure payment…</p>`;
+    showPayPanel();
+    try {
+      await loadStripeJs();
+      const stripe = window.Stripe(STRIPE_PK);
+      const checkout = await stripe.initEmbeddedCheckout({ clientSecret });
+      mount.innerHTML = "";
+      checkout.mount(mount);
+    } catch (ex) {
+      mount.innerHTML = `<p class="bk-slots-empty">${esc(ex.message || "Payment failed to load — please try again.")}</p>`;
+      const back = document.createElement("button");
+      back.className = "bk-change";
+      back.textContent = "← Back to details";
+      back.style.cssText = "display:block;margin:14px auto 0";
+      back.addEventListener("click", () => goStep(3));
+      mount.appendChild(back);
+    }
+  }
+
   $("#bkForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const err = $("#formError"); err.textContent = "";
@@ -193,11 +231,12 @@
       slug: SLUG, serviceId: state.service.id, startAt: state.slot,
       customerName: f.name.value.trim(), customerEmail: f.email.value.trim().toLowerCase(),
       customerPhone: f.phone.value.trim(), partySize: Math.max(1, Number(f.partySize?.value) || 1),
-      notes: f.notes.value.trim(),
+      notes: f.notes.value.trim(), embed: true,
     };
     if (f.waiverAgreed?.checked) body.waiverName = f.waiverName.value.trim();
     try {
       const data = await api("/api/bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (data.clientSecret) { startEmbeddedCheckout(data.clientSecret); return; }
       if (data.checkoutUrl) { location.href = data.checkoutUrl; return; }
       $("#doneText").textContent = data.manageUrl
         ? "We've emailed your confirmation. You can view or cancel anytime using the link below."
