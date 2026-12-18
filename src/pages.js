@@ -67,12 +67,12 @@ export const pages = [
   },
   {
     slug: 'sauna', name: 'Sauna at Breezy Acre', title: 'Sauna in Norfolk | TimeHolistics at Breezy Acre',
-    description: 'Discover the TimeHolistics sauna at Breezy Acre, Norfolk. Explore the barrel sauna, outdoor setting and plunge space, and enquire about a visit.',
+    description: 'Discover the TimeHolistics sauna at Breezy Acre, Norfolk. Explore the barrel sauna and outdoor setting, and enquire about a visit.',
     image: '52', imageAlt: 'Inside the barrel sauna with a view across the Norfolk countryside', category: 'Your quiet escape',
     intro: 'Warmth inside. Open skies outside.', heading: 'Leave the everyday at the door.',
-    body: 'Our barrel sauna sits in the outdoor setting at Breezy Acre. Warm timber, countryside views and the surrounding garden create a place to slow down. Explore the photos of our sauna and plunge space, then get in touch to discuss visiting and current availability.',
+    body: 'Our barrel sauna sits in the outdoor setting at Breezy Acre. Warm timber, countryside views and the surrounding garden create a place to slow down. Explore the photos of our sauna and garden, then get in touch to discuss visiting and current availability.',
     details: ['A barrel sauna with a countryside outlook.', 'An outdoor relaxation space at Breezy Acre.', 'Contact us for session details and availability.'],
-    faq: [['How do I arrange a sauna visit?', 'Contact TimeHolistics to discuss current availability, session arrangements and what to bring before you visit.'], ['Is sauna or cold-water use suitable for everyone?', 'No. Heat and cold-water immersion are not suitable for everyone. Seek medical advice if you have a health condition or are pregnant, and ask us about safe use before visiting.']]
+    faq: [['How do I arrange a sauna visit?', 'Contact TimeHolistics to discuss current availability, session arrangements and what to bring before you visit.'], ['Is sauna use suitable for everyone?', 'No. Time in a sauna is not suitable for everyone. Seek medical advice if you have a health condition or are pregnant, and ask us about safe use before visiting.']]
   }
 ];
 
