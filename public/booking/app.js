@@ -7,7 +7,7 @@
   const STRIPE_PK = "pk_live_51Sf8K48kM0PxNFh2ypFvJa5eg5oasL5DBskLa8ndy2FY7zdA5SP1WV7tMNBBWn0J9bKg4rXpBQdYfPGJx9QWlu68009JactjeI";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const money = (c, cur = "GBP") => (cur === "GBP" ? "£" : cur === "EUR" ? "€" : "$") + (c / 100).toFixed(c % 100 ? 2 : 0);
+  const money = (c, cur = "GBP") => { const u = String(cur || "GBP").toUpperCase(); return (u === "GBP" ? "£" : u === "EUR" ? "€" : u === "USD" ? "$" : "£") + (c / 100).toFixed(c % 100 ? 2 : 0); };
 
   const state = {
     venue: null, services: [], category: "All",
