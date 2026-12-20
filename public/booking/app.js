@@ -108,7 +108,7 @@
     state.service = state.services.find((s) => s.id === id);
     if (!state.service) return;
     state.date = state.slot = null; state.slots = []; state.calData = null;
-    $("#chosenService").innerHTML = `<div><strong>${esc(state.service.name)}</strong><br/><span>${state.service.durationMin} min${state.service.priceCents ? " · " + money(state.service.priceCents, state.service.currency || state.venue.currency) : " · Free"}</span></div>
+    $("#chosenService").innerHTML = `<div><strong>${esc(state.service.name)}</strong>${state.service.description ? `<br/><span class="bk-chosen-desc">${esc(state.service.description)}</span>` : ""}<br/><span>${state.service.durationMin} min${state.service.priceCents ? " · " + money(state.service.priceCents, state.service.currency || state.venue.currency) : " · Free"}</span></div>
       <button class="bk-change" id="changeService">Change</button>`;
     $("#chosenService").querySelector("#changeService").addEventListener("click", () => goStep(1));
     $("#partyWrap").hidden = state.service.capacity <= 1;
