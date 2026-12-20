@@ -56,10 +56,14 @@
   // ---------- step 1: services ----------
   const svcCard = (s) => `
       <button class="bk-svc" data-id="${s.id}">
-        <h3>${esc(s.name)}</h3>
-        ${s.description ? `<p class="bk-desc">${esc(s.description)}</p>` : ""}
-        <span class="bk-meta"><span>${s.durationMin} min</span>${s.capacity > 1 ? `<span>up to ${s.capacity}</span>` : ""}</span>
-        <span class="bk-price">${s.priceCents ? money(s.priceCents, s.currency || state.venue.currency) : "Free"}</span>
+        <span class="bk-svc-main">
+          <h3>${esc(s.name)}</h3>
+          <span class="bk-meta"><span>${s.durationMin} min</span>${s.capacity > 1 ? `<span>up to ${s.capacity}</span>` : ""}</span>
+        </span>
+        <span class="bk-svc-side">
+          <span class="bk-price">${s.priceCents ? money(s.priceCents, s.currency || state.venue.currency) : "Free"}</span>
+          <span class="bk-arrow">→</span>
+        </span>
       </button>`;
 
   function renderServices() {
